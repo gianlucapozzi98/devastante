@@ -10,11 +10,9 @@ import vercel from '@astrojs/vercel';
 // in locale e su un server proprio l'adattatore Node.
 const suVercel = !!process.env.VERCEL;
 
-// Dominio: SITE_URL se impostato; su Vercel l'indirizzo di produzione del progetto;
-// altrimenti ".example", dominio riservato (RFC 2606) come segnaposto evidente.
-const site =
-  process.env.SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://devastante.example');
+// Dominio di canonical, sitemap e Open Graph: www.milanodevastante.it (quello principale su Vercel;
+// milanodevastante.it senza www vi reindirizza). SITE_URL lo sostituisce solo se impostato.
+const site = process.env.SITE_URL || 'https://www.milanodevastante.it';
 
 export default defineConfig({
   site,
