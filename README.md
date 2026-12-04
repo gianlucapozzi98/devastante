@@ -83,19 +83,19 @@ Microinterazioni con le stesse curve e durate (`--ease-out`, `--ease-io`, 0,18 /
 - In sviluppo funziona in **locale** (salva i file nel progetto).
 - In produzione usa la **modalità GitHub**: creare il repository, impostare `PUBLIC_KEYSTATIC_GITHUB_REPO=proprietario/repo` e seguire la procedura di Keystatic per la GitHub App (`KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`). Vedi `.env.example`.
 - **Interruttore "Foto di prova"** (Impostazioni): acceso ora, riempie gli spazi senza foto vere con foto d'archivio (elenco interno in `IMMAGINI.md`). **Va spento prima di far vedere il sito al pubblico**: non sono foto del locale.
-- **Diagnosi**: aprendo il sito con `?diagnosi` in fondo all'indirizzo (es. `https://devastante.vercel.app/?diagnosi`) compare un riquadro con browser, impostazione del movimento, stato degli script ed eventuali errori, da fotografare se qualcosa non va su un computer.
+- **Diagnosi**: aprendo il sito con `?diagnosi` in fondo all'indirizzo (es. `https://www.milanodevastante.it/?diagnosi`) compare un riquadro con browser, impostazione del movimento, stato degli script ed eventuali errori, da fotografare se qualcosa non va su un computer.
 - **Flag "Presto in apertura"** (Impostazioni): attivo di default. Con il flag attivo il sito non dice mai "aperto": bollino nell'hero, saracinesca a metà con cartello, "Presto in apertura" nel footer e nelle FAQ, modulo avvisi visibile. Disattivarlo **solo** all'apertura reale.
 - Quando il telefono è inserito e il flag è spento, "Ordina" diventa un link `tel:`; finché no, porta a "Come ordinare".
 
 ## 4. Pubblicazione
 
-- **Vercel** (https://devastante.vercel.app): quando la build gira su Vercel si usa da solo l'adattatore `@astrojs/vercel` (pagine statiche + funzioni per `/api/iscrizione` e Keystatic). Il dominio di canonical e sitemap è quello di produzione del progetto, finché non si imposta `SITE_URL`. Variabili da impostare in *Project Settings → Environment Variables*: `FORM_WEBHOOK_URL`, `SITE_URL` (con il dominio definitivo) e quelle di Keystatic.
+- **Vercel** (https://www.milanodevastante.it): quando la build gira su Vercel si usa da solo l'adattatore `@astrojs/vercel` (pagine statiche + funzioni per `/api/iscrizione` e Keystatic). Dominio principale `www.milanodevastante.it`; `milanodevastante.it` senza www vi reindirizza (308), impostato su Vercel in *Project Settings → Domains*. Canonical, sitemap e Open Graph usano `https://www.milanodevastante.it`. Variabili da impostare in *Project Settings → Environment Variables*: `FORM_WEBHOOK_URL` e quelle di Keystatic.
 - **Server proprio / locale**: adattatore `@astrojs/node` (standalone); le pagine statiche sono in `dist/client`, solo `/keystatic`, `/api/keystatic` e `/api/iscrizione` girano sul server.
-- Variabili: `SITE_URL` (dominio definitivo: oggi è il segnaposto `https://devastante.example`), `FORM_WEBHOOK_URL` (servizio che riceve le iscrizioni: CRM, n8n, Make, servizio email…). Senza webhook il modulo risponde **"Il modulo non è ancora attivo: la tua richiesta NON è stata inviata"**.
-- Reindirizzamenti da fare sull'hosting: `http → https` e una sola versione tra `www` e senza `www` (301). Esempio nginx:
+- Variabili: `SITE_URL` (facoltativa: senza, il dominio è `https://www.milanodevastante.it`), `FORM_WEBHOOK_URL` (servizio che riceve le iscrizioni: CRM, n8n, Make, servizio email…). Senza webhook il modulo risponde **"Il modulo non è ancora attivo: la tua richiesta NON è stata inviata"**.
+- Su un hosting diverso da Vercel servono gli stessi reindirizzamenti: `http → https` e senza `www` → `www` (301). Esempio nginx:
 
 ```nginx
-server { listen 80; server_name dominio.it www.dominio.it; return 301 https://www.dominio.it$request_uri; }
+server { listen 80; server_name milanodevastante.it www.milanodevastante.it; return 301 https://www.milanodevastante.it$request_uri; }
 ```
 
 ## 5. Verifica eseguita (23/11/2026)
@@ -127,7 +127,7 @@ server { listen 80; server_name dominio.it www.dominio.it; return 301 https://ww
 5. **Storia**: conferma di date (1999, 2016) e fatti; nomi di nonni e zio (e se pubblicarli), nome del titolare, quando si è fermato il trancio, citazioni del titolare con permesso, cosa evitare.
 6. **Dati societari**: ragione sociale e forma, sede legale, C.F., P.IVA, REA, capitale sociale (se società di capitali), PEC; relazione con la società di TABISCA.
 7. **Modalità di ordine**: telefono, WhatsApp, app di consegna, asporto, pagamenti; testi delle condizioni di ordine/asporto.
-8. **Social** ufficiali (URL), **dominio** definitivo, **hosting**, servizio per ricevere le iscrizioni (webhook) e per inviare l'email di apertura.
+8. **Social** ufficiali (URL), servizio per ricevere le iscrizioni (webhook) e per inviare l'email di apertura.
 9. **Lievito madre e tempi**: conferma che è l'unico/prevalente agente lievitante e dei tempi reali ("più di due giorni").
 
 ## 7. Testi legali e claim: tutto da validare
