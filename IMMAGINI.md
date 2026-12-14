@@ -34,13 +34,27 @@ Collegamento spazio → foto: `src/data/foto-prova.json`. Nessuna foto con volti
 | `assets/foto/prova/formaggio-fette.jpg` | Fette di formaggio su un tagliere | https://unsplash.com/photos/_L5MGd0w1FQ |
 | `assets/foto/prova/bottiglie.jpg` | Bottiglie di vetro in una cassetta gialla | https://unsplash.com/photos/rJPY9L2f_SM |
 
+## Foto vere già sul sito
+
+Collegate agli spazi in **Keystatic → Foto degli spazi** (`src/data/foto-spazi.json`): restano anche con *Foto di prova* spento.
+
+| File | Soggetto | Spazio | Ritocco |
+|---|---|---|---|
+| `assets/foto/rossa-e-bianca.jpg` | Una teglia rossa e una bianca, dall'alto | Capitolo 1, teglia (`cap1999-teglia`) | Bilanciamento del bianco, esposizione, contrasto, rumore, nitidezza |
+| `assets/foto/tranci-tagliere.jpg` | Tranci tonno e cipolla, tranci con salame, su tagliere | Capitolo 2, prima striscia (`tabisca-1-2`) | Prospettiva corretta (vista dall'alto), tagliere dritto, taglio 4:3, colore e nitidezza |
+| `assets/foto/teglie-dall-alto.jpg` | Teglie rosse e bianca appena sfornate | Capitolo 2, prima striscia (`tabisca-1-3`) | Taglio 4:3 senza pavimento, scarpa e bancone; colore e nitidezza |
+
+Come sono state lavorate: `scripts/foto/ritocco.py`. Gli originali sono di 2000×1500 e 768×1024 px: per gli spazi grandi servono scatti più grandi (vedi sotto).
+
+**Per i prossimi scatti**: telefono parallelo al banco (dall'alto davvero, non inclinato), luce naturale da una finestra di lato invece dei neon dall'alto, fuori dall'inquadratura pavimento, scarpe e bancone, formato originale senza ridimensionare (lato lungo almeno 2400 px).
+
 ## Dove mettere le foto
 
 1. Copiare i file originali in `assets/foto/` (JPG/PNG/WebP, lato lungo almeno 2400 px).
-2. Collegarli dal pannello **Keystatic** (`/keystatic`) nei campi "Foto" di capitoli, menu e anatomia dello smash, oppure scrivere il nome del file nel campo `foto` dei file in `src/content/` e `src/data/`.
+2. Collegarli dal pannello **Keystatic** (`/keystatic`) nei campi "Foto" di capitoli, menu e anatomia dello smash, oppure in **Foto degli spazi** scegliendo lo spazio (le chiavi sono quelle di `src/data/foto-prova.json`, voce `slot`).
 3. In build `sharp` crea AVIF e WebP alle larghezze 480/800/1200/1600 (componente `src/components/ui/Foto.astro`).
 
-Ritocco ammesso: **solo nitidezza, esposizione, rumore**. Le foto d'epoca e quelle con persone vanno pubblicate solo con il consenso (campo "Consenso" in Keystatic; il capitolo "Il ricordo" mostra una foto **solo** se il consenso è spuntato).
+Ritocco ammesso: **inquadratura e prospettiva, bilanciamento del bianco, esposizione, nitidezza, rumore**. Mai aggiungere o togliere nulla dal cibo. Le foto d'epoca e quelle con persone vanno pubblicate solo con il consenso (campo "Consenso" in Keystatic; il capitolo "Il ricordo" mostra una foto **solo** se il consenso è spuntato).
 
 ## Scatti richiesti (dove compaiono)
 

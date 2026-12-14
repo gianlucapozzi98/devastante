@@ -4,7 +4,7 @@
  * Senza foto: segnaposto DICHIARATO ("Foto in arrivo" + lo scatto da fare). Mai cibo finto, mai stock per i prodotti.
  */
 import { Picture } from 'astro:assets';
-import { trovaFoto, fotoProva } from '../../lib/foto';
+import { trovaFoto, fotoProva, fotoSpazio } from '../../lib/foto';
 
 interface Props {
   src?: string | null;
@@ -17,15 +17,16 @@ interface Props {
   sfondo?: string;
   inchiostro?: string;
   didascalia?: string;
-  /** Chiave dello spazio: con "Foto di prova" acceso mostra una foto d'archivio finché non c'è quella vera. */
+  /** Chiave dello spazio: prima la foto vera collegata in "Foto degli spazi", poi (con "Foto di prova" acceso) quella d'archivio. */
   slot?: string;
 }
 const { src, alt: altVero, nota, class: cls = '', sizes = '(min-width: 900px) 50vw, 100vw', priorita = false, illustrativa = false, sfondo, inchiostro, didascalia, slot } = Astro.props;
 const vera = trovaFoto(src);
-const prova = vera ? null : fotoProva(slot);
-const img = vera ?? prova?.img ?? null;
+const spazio = vera ? null : fotoSpazio(slot);
+const prova = vera || spazio ? null : fotoProva(slot);
+const img = vera ?? spazio?.img ?? prova?.img ?? null;
 // il testo alternativo descrive la foto davvero mostrata
-const alt = vera ? altVero : prova?.alt ?? altVero;
+const alt = vera ? altVero : spazio?.alt ?? prova?.alt ?? altVero;
 const stile = [sfondo && `--sfondo:${sfondo}`, inchiostro && `--inchiostro:${inchiostro}`].filter(Boolean).join(';');
 ---
 {img ? (
