@@ -5,7 +5,7 @@ Registro di come sono state lavorate le foto in assets/foto (vedi IMMAGINI.md). 
 sono misurati sugli scatti originali (2000x1500 e 768x1024), che non sono nel repository.
 
 Uso: pip install opencv-python-headless numpy
-     python3 scripts/foto/ritocco.py <cartella con teglie-orig.jpg, tranci-orig.jpg, rossa-bianca-orig.jpg>
+     python3 scripts/foto/ritocco.py <cartella con teglie-orig.jpg, tranci-orig.jpg, rossa-bianca-orig.jpg, mezza-mezza-orig.jpg>
 Scrive <nome>.jpg e <nome>-confronto.jpg (prima/dopo) nella stessa cartella."""
 import sys
 import cv2
@@ -109,9 +109,23 @@ def rossa_bianca(src):
     return pulisci_e_nitida(img, rumore=2, raggio=0.9, quanto=0.5)
 
 
+def mezza_mezza_geometria(img):
+    return img[110:110 + 708, 60:60 + 708]  # quadrato: la linea tra le due metà in diagonale, senza la teglia vicina
+
+
+def mezza_mezza(src):
+    img = mezza_mezza_geometria(cv2.imread(src)).astype(float)
+    img = bilancia(img, (49.2, 43.7, 44.7), forza=0.3, caldo=0.02)  # bordo della teglia: grigio neutro
+    img = esposizione(img, 0.4, 99.5)
+    img = curva_s(img, 0.12)
+    img = contrasto_locale(img, 1.5, 0.3)
+    img = vivacita(img, 0.10)
+    return pulisci_e_nitida(img, rumore=2, raggio=0.9, quanto=0.5)
+
+
 if __name__ == '__main__':
     d = sys.argv[1]
-    for nome, f, geo in [('teglie', teglie, teglie_geometria), ('tranci', tranci, tranci_geometria), ('rossa-bianca', rossa_bianca, rossa_bianca_geometria)]:
+    for nome, f, geo in [('teglie', teglie, teglie_geometria), ('tranci', tranci, tranci_geometria), ('rossa-bianca', rossa_bianca, rossa_bianca_geometria), ('mezza-mezza', mezza_mezza, mezza_mezza_geometria)]:
         out = f(f'{d}/{nome}-orig.jpg')
         cv2.imwrite(f'{d}/{nome}.jpg', out, [cv2.IMWRITE_JPEG_QUALITY, 93])
         prima = geo(cv2.imread(f'{d}/{nome}-orig.jpg'))

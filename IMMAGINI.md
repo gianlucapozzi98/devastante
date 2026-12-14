@@ -41,6 +41,7 @@ Collegate agli spazi in **Keystatic → Foto degli spazi** (`src/data/foto-spazi
 | File | Soggetto | Spazio | Ritocco |
 |---|---|---|---|
 | `assets/foto/rossa-e-bianca.jpg` | Una teglia rossa e una bianca, dall'alto | Capitolo 1, teglia (`cap1999-teglia`) | Bilanciamento del bianco, esposizione, contrasto, rumore, nitidezza |
+| `assets/foto/teglia-mezza-mezza.jpg` | Una teglia da infornare: metà formaggi, metà friarielli e salsiccia | Capitolo 1, quadrato in basso (`cap1999-bordo`) | Taglio quadrato senza le teglie vicine; colore, contrasto e nitidezza |
 | `assets/foto/tranci-tagliere.jpg` | Tranci tonno e cipolla, tranci con salame, su tagliere | Capitolo 2, prima striscia (`tabisca-1-2`) | Prospettiva corretta (vista dall'alto), tagliere dritto, taglio 4:3, colore e nitidezza |
 | `assets/foto/teglie-dall-alto.jpg` | Teglie rosse e bianca appena sfornate | Capitolo 2, prima striscia (`tabisca-1-3`) | Taglio 4:3 senza pavimento, scarpa e bancone; colore e nitidezza |
 
