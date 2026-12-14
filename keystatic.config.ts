@@ -1,4 +1,5 @@
 import { config, collection, singleton, fields } from '@keystatic/core';
+import fotoProva from './src/data/foto-prova.json';
 
 /**
  * Pannello contenuti DEVASTANTE (Keystatic, interfaccia in italiano).
@@ -10,7 +11,7 @@ const repo = import.meta.env.PUBLIC_KEYSTATIC_GITHUB_REPO as `${string}/${string
 const foto = (label: string) =>
   fields.image({
     label,
-    description: 'Solo foto vere del locale e dei prodotti. Ritocco ammesso: nitidezza, esposizione, rumore.',
+    description: 'Solo foto vere del locale e dei prodotti. Ritocco ammesso: inquadratura e prospettiva, bilanciamento del bianco, esposizione, nitidezza, rumore. Mai aggiungere o togliere nulla dal cibo.',
     directory: 'assets/foto',
     publicPath: '/assets/foto/',
   });
@@ -32,13 +33,16 @@ const allergeniUE = [
   { label: 'Molluschi', value: 'molluschi' },
 ] as const;
 
+// Gli spazi foto del sito (gli stessi delle foto di prova), per collegare una foto vera a uno spazio preciso.
+const spazi = Object.keys(fotoProva.slot).map((s) => ({ label: s, value: s }));
+
 export default config({
   locale: 'it-IT',
   storage: repo ? { kind: 'github', repo } : { kind: 'local' },
   ui: {
     brand: { name: 'DEVASTANTE' },
     navigation: {
-      Locale: ['impostazioni', 'orari', 'azienda'],
+      Locale: ['impostazioni', 'orari', 'azienda', 'fotoSpazi'],
       Storia: ['capitoli'],
       Cucina: ['menu', 'smash', 'offerte', 'faq'],
     },
@@ -96,6 +100,26 @@ export default config({
           defaultValue: 'da-confermare',
         }),
         pagamenti: fields.text({ label: 'Metodi di pagamento accettati' }),
+      },
+    }),
+    fotoSpazi: singleton({
+      label: 'Foto degli spazi',
+      path: 'src/data/foto-spazi',
+      format: { data: 'json' },
+      schema: {
+        foto: fields.array(
+          fields.object({
+            spazio: fields.select({
+              label: 'Spazio',
+              description: "Lo spazio del sito dove va la foto (elenco in IMMAGINI.md). Resta anche con le foto di prova spente.",
+              options: spazi,
+              defaultValue: spazi[0].value,
+            }),
+            src: foto('Foto'),
+            alt: fields.text({ label: 'Testo alternativo (descrive la foto)' }),
+          }),
+          { label: 'Foto vere negli spazi', itemLabel: (p) => `${p.fields.spazio.value} · ${p.fields.alt.value || 'Foto'}` },
+        ),
       },
     }),
     orari: singleton({
